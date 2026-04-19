@@ -1,0 +1,61 @@
+# Field Mapping Configuration
+# Auto-generated from schema_probe.json — review and edit before running ingest.
+#
+# For each dataset, list candidate column names in priority order.
+# The loader picks the first name that exists in the actual file.
+
+datasets:
+  zhilian_2025:
+    file: "data/raw/external/智联招聘数据库2025.csv"
+    encoding: "utf-8-sig"
+    large_file: false
+    columns:
+      company:       ["企业名称"]
+      job_title:     ["招聘岗位"]
+      description:   ["职位描述"]
+      location:      ["工作城市", "工作地点"]
+      category_hint: ["初级分类", "招聘类别"]
+      publish_date:  ["招聘发布日期"]
+    source_tag: "zhilian_2025"
+
+  zhilian_2024:
+    file: "data/raw/external/智联招聘数据库2024.csv"
+    encoding: "utf-8-sig"
+    large_file: true          # 2.2 GB — Polars streaming mandatory
+    columns:
+      company:       ["企业名称"]
+      job_title:     ["招聘岗位"]
+      description:   ["职位描述"]
+      location:      ["工作城市", "工作地点"]
+      category_hint: ["初级分类", "招聘类别"]
+      publish_date:  ["招聘发布日期"]
+    source_tag: "zhilian_2024"
+
+  itjobs:
+    file: "data/raw/external/it行业招聘数据.xlsx"
+    encoding: "auto"
+    large_file: false
+    columns:
+      company:       ["公司名称"]
+      job_title:     ["岗位名"]
+      description:   ["岗位描述"]
+      location:      ["工作地区", "检索城市"]
+      category_hint: ["检索二级职位类别", "检索三级职位类别"]
+      publish_date:  ["发布日期"]
+    source_tag: "itjobs"
+
+# Stratified sampling targets
+sampling:
+  total: 500
+  per_category_min: 80
+  per_category_max: 120
+  per_source_min: 50
+  categories: ["tech", "product", "design", "ops", "mgmt"]
+  random_seed: 42
+
+# Large-file streaming parameters
+streaming:
+  size_threshold_mb: 500        # Files above this use Polars streaming
+  chunk_rows: 50000             # Rows per chunk for iter_slices
+  prefilter_desc_min_length: 50 # Drop rows with very short descriptions early
+  max_sample_per_source: 50000  # Hard cap: max rows loaded per source (OOM guard)

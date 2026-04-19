@@ -1,0 +1,4 @@
+# Git LFS tracking for large cleaned/labeled dataset files
+data/clean/*.jsonl filter=lfs diff=lfs merge=lfs -text
+data/clean/*.png   filter=lfs diff=lfs merge=lfs -text
+data/labeled/*.jsonl filter=lfs diff=lfs merge=lfs -text

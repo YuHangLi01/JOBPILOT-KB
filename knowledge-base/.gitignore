@@ -1,0 +1,57 @@
+# Raw data — never commit (may contain PII traces, too large)
+data/raw/
+
+# Human review CSVs — may contain annotator identity, excluded from Git
+data/labeled/review/*.csv
+
+# raw_html is always excluded
+*.raw_html
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+*.egg
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# uv
+.uv/
+
+# Pytest
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Kaggle credentials — never commit
+~/.kaggle/kaggle.json
+kaggle.json
+
+# Interview pipeline: raw cloned repos (large, tracked by manifest only)
+data/raw/external/github/*/
+
+# Interview raw JSONL (large, pre-structurization)
+data/raw/interview_*.jsonl
+data/raw/interview_all.jsonl
+
+# Intermediate structured (before quality filter)
+data/clean/interview_structured.jsonl
+
+# Kaggle downloaded CSVs (user-downloaded, not committed)
+data/raw/external/kaggle/

@@ -1,0 +1,150 @@
+# Interview dataset source configuration — single source of truth
+# Edit this file to add/replace repos; do NOT hard-code repo lists in Python.
+#
+# All GitHub repos are cloned with --depth 1 and commit hash locked to first
+# ingest timestamp.  See data/raw/external/github/_manifest.json for hashes.
+
+# ---------------------------------------------------------------------------
+# GitHub aggregated interview repos
+# ---------------------------------------------------------------------------
+github_repos:
+  - name: "315386775/DeepLearing-Interview-Awesome-2024"
+    clone_url: "https://github.com/315386775/DeepLearing-Interview-Awesome-2024.git"
+    branch: "master"
+    content_type: "interview_qa_mixed"   # QA题库为主，少量面经叙事
+    relevance: "high"
+    topics: ["llm", "cv", "dl_fundamentals", "autonomous_driving"]
+    include_paths: ["**/*.md"]
+    exclude_paths: ["README.md", "LICENSE", ".github/**"]
+
+  - name: "DWCTOD/interview"
+    clone_url: "https://github.com/DWCTOD/interview.git"
+    branch: "master"
+    content_type: "interview_narrative"   # 真正的面经叙事
+    relevance: "very_high"
+    topics: ["cv_algo", "internship", "campus_recruit"]
+    include_paths: ["**/*.md"]
+    exclude_paths: ["README.md"]
+
+  - name: "MoRan1607/BigDataGuide"
+    clone_url: "https://github.com/MoRan1607/BigDataGuide.git"
+    branch: "master"
+    content_type: "interview_narrative"
+    relevance: "very_high"
+    topics: ["bigdata", "java_backend"]
+    include_paths: ["**/*.md"]
+    exclude_paths: ["README.md"]
+
+  - name: "wangzhiwubigdata/God-Of-BigData"
+    clone_url: "https://github.com/wangzhiwubigdata/God-Of-BigData.git"
+    branch: "master"
+    content_type: "interview_qa_mixed"
+    relevance: "medium"
+    topics: ["bigdata", "flink", "spark"]
+    include_paths: ["**/*.md"]
+
+  - name: "lengyue1024/BAT_interviews"
+    clone_url: "https://github.com/lengyue1024/BAT_interviews.git"
+    branch: "master"
+    content_type: "interview_qa"
+    relevance: "medium"
+    topics: ["ml", "linux", "php", "python", "java", "frontend"]
+    include_paths: ["**/*.md"]
+
+  - name: "nowcoder2021/nowcoder-cpp-awesome2020"
+    clone_url: "https://github.com/nowcoder2021/nowcoder-cpp-awesome2020.git"
+    branch: "main"
+    content_type: "interview_narrative"
+    relevance: "high"
+    topics: ["cpp", "backend"]
+    include_paths: ["**/*.md"]
+
+  - name: "wangAoqi666/bigdata-interview"
+    clone_url: "https://github.com/wangAoqi666/bigdata-interview.git"
+    branch: "main"
+    content_type: "interview_qa_mixed"
+    relevance: "medium"
+    topics: ["flink", "spark", "hadoop"]
+    include_paths: ["**/*.md"]
+
+# ---------------------------------------------------------------------------
+# Kaggle datasets
+# Manually download CSV to data/raw/external/kaggle/<dataset_slug>/
+# Missing files trigger a printed download command and graceful skip.
+# ---------------------------------------------------------------------------
+kaggle_datasets:
+  - name: "syedmharis/software-engineering-interview-questions-dataset"
+    expected_file: "software_engineering_interview_questions.csv"
+    content_type: "qa_pairs"
+    column_mapping:
+      question: ["question", "Question"]
+      answer: ["answer", "Answer"]
+      category: ["category", "Category", "topic"]
+    default_company: "unknown"
+    default_position: "software_engineer"
+
+  - name: "die9origephit/data-science-interview-questions"
+    expected_file: "data_science_interview.csv"
+    content_type: "qa_pairs"
+    column_mapping:
+      question: ["question", "Question"]
+      answer: ["answer", "Answer"]
+    default_company: "unknown"
+    default_position: "data_scientist"
+
+  - name: "muhammadwaleedkhalil/mock-interview-questions"
+    expected_file: "mock_interview_questions.csv"
+    content_type: "qa_pairs"
+    column_mapping:
+      question: ["question"]
+      answer: ["answer"]
+    default_company: "unknown"
+    default_position: "general"
+
+# ---------------------------------------------------------------------------
+# HuggingFace datasets — loaded automatically via `datasets` library
+# ---------------------------------------------------------------------------
+hf_datasets:
+  - name: "lallantop/glassdoor"
+    split: "train"
+    content_type: "reviews"
+    # actual columns: firm, headline, pros, cons, overall_rating, etc.
+    text_field_candidates: ["headline", "pros", "cons", "text", "review"]
+    combine_fields: ["headline", "pros", "cons"]   # concatenate these into one text
+    filter_keywords: ["interview", "hiring", "onsite", "phone screen"]
+    max_samples: 300
+
+  - name: "ali-alkhars/interviews"
+    split: "train"
+    content_type: "qa_pairs"
+    # actual columns: input, response
+    text_field_candidates: ["input", "text", "question", "content"]
+    combine_fields: ["input", "response"]
+    max_samples: 300
+
+  - name: "Shreyash23/interview"
+    split: "train"
+    content_type: "qa_pairs"
+    # actual columns: instruction, input, output
+    text_field_candidates: ["instruction", "input", "text", "content"]
+    combine_fields: ["instruction", "output"]
+    max_samples: 300
+
+# ---------------------------------------------------------------------------
+# Ingestion targets
+# Total raw = final target / expected structurization pass rate
+# 300 target / 0.60 pass rate = 500 raw needed
+# ---------------------------------------------------------------------------
+ingestion_targets:
+  total_raw: 500
+  github_min: 250
+  kaggle_min: 80
+  hf_min: 80
+  synthetic_max: 80   # fallback ceiling; stop generating when A+B >= 80% of total_raw
+
+# QA merging: group N consecutive QA pairs into one RawInterview
+qa_merge_window:
+  min: 8
+  max: 12
+  target_min_chars: 800
+  target_max_chars: 3000

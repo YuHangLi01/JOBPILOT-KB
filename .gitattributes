@@ -1,0 +1,13 @@
+# Git LFS rules for large data files
+# Requires: git lfs install (run once per machine)
+
+# knowledge-base data artifacts
+knowledge-base/data/clean/*.jsonl     filter=lfs diff=lfs merge=lfs -text
+knowledge-base/data/clean/*.png       filter=lfs diff=lfs merge=lfs -text
+knowledge-base/data/labeled/*.jsonl   filter=lfs diff=lfs merge=lfs -text
+knowledge-base/data/labeled/reports/*.png  filter=lfs diff=lfs merge=lfs -text
+
+# Human review files are excluded from git entirely (see .gitignore)
+
+# Interview manifest (small JSON, track normally - override LFS for this one)
+knowledge-base/data/raw/external/github/_manifest.json -filter -diff -merge text

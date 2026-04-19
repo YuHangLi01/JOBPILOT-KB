@@ -1,0 +1,68 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "kb-builder"
+version = "0.1.0"
+description = "JD Dataset Builder for JobPilot Agent — non-commercial research use only"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "playwright>=1.42",
+    "beautifulsoup4>=4.12",
+    "lxml>=5.1",
+    "pandas>=2.2",
+    "pydantic>=2.6",
+    "tenacity>=8.2",
+    "structlog>=24.1",
+    "typer>=0.12",
+    "tqdm>=4.66",
+    "simhash>=2.1",
+    "matplotlib>=3.8",
+    "aiohttp>=3.9",
+    "polars>=1.0",
+    "openpyxl>=3.1",
+    "chardet>=5.2",
+    "pyarrow>=15.0",
+    "pyyaml>=6.0",
+    "markdown-it-py>=3.0",
+    "python-dotenv>=1.2.2",
+]
+
+[project.optional-dependencies]
+kaggle = ["kaggle>=1.6"]
+label = [
+    "openai>=1.30",
+    "httpx>=0.27",
+    "numpy>=1.26",
+]
+interview = [
+    "openai>=1.30",
+    "httpx>=0.27",
+    "datasets>=2.20",
+]
+ingest = [
+    "pymilvus>=2.4",
+    "FlagEmbedding>=1.2",
+    "langchain-text-splitters>=0.2",
+    "langchain-core>=0.2",
+]
+dev = [
+    "pytest>=8.1",
+    "pytest-asyncio>=0.23",
+    "pytest-mock>=3.12",
+]
+
+[project.scripts]
+kb-build = "kb_builder.cli:app"
+kb-label = "kb_builder.labeling.cli:app"
+kb-interview = "kb_builder.structurizing.cli:app"
+kb-ingest = "kb_builder.ingest.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/kb_builder"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"

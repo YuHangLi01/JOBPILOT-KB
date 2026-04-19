@@ -1,0 +1,25 @@
+{
+  "input_count": 86988,
+  "output_count": 500,
+  "per_category": {
+    "mgmt": 102,
+    "ops": 101,
+    "tech": 97,
+    "product": 100,
+    "design": 100
+  },
+  "per_source": {
+    "zhilian_2025": 57,
+    "itjobs": 184,
+    "zhilian_2024": 207,
+    "kaggle": 52
+  },
+  "underfilled_categories": [],
+  "config": {
+    "total_target": 500,
+    "per_category_min": 80,
+    "per_category_max": 120,
+    "per_source_min": 50,
+    "random_seed": 42
+  }
+}
