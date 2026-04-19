@@ -1,0 +1,51 @@
+# Secrets and local env (never commit)
+.env
+**/.env
+.env.local
+**/.env.local
+
+# Kaggle credentials
+kaggle.json
+**/.kaggle/
+
+# Node.js
+node_modules/
+**/node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# Python
+**/.venv/
+**/venv/
+env/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+*.egg
+.uv/
+
+# Test / lint caches
+.pytest_cache/
+**/.pytest_cache/
+.ruff_cache/
+**/.ruff_cache/
+.mypy_cache/
+**/.mypy_cache/
+.coverage
+htmlcov/
+**/coverage/
+
+# IDE / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
